@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ToolRoute • Retail intent lab</title>
+<link href="style.css" rel="stylesheet">
+<header><nav><strong><svg viewBox="0 0 32 32" width="33" height="33"><rect width="32" height="32" rx="9" fill="#5538ce"/><path d="M8 23V10m0 10q11 0 15-11m-6 0h6v6" fill="none" stroke="white" stroke-width="3"/></svg>ToolRoute</strong><a href="#bench">Benchmarks</a><a href="https://github.com/Ji-samarth/toolroute">GitHub ↗</a></nav></header>
+<main>
+<small>RETAIL INTENT LAB</small>
+<h1>Route a customer request</h1>
+<p>Rank six order tools and review a simulated action. Everything runs in this browser.</p>
+<form id="form"><label for="q">Customer request</label><div class="entry"><input id="q" maxlength="240" value="Change my shipping address" autocomplete="off"><button id="route" disabled>Loading…</button></div>
+<div id="samples"></div></form>
+<div id="message" role="status">Loading model…</div>
+<div class="grid" id="output" hidden>
+<section><small>01　 MODEL</small><h2>Candidate scores</h2><div id="scores"></div><p>Character TF-IDF + logistic regression. Scores include a no-action class and are uncalibrated.</p></section>
+<section><small>02　 POLICY</small><h2 id="decision"></h2><p id="why"></p>
+<div id="review"><label for="arg" id="field"></label><select id="arg"></select><pre id="preview"></pre><div class="buttons"><button id="confirm">Confirm simulation</button><button id="reject">Reject</button></div></div>
+<pre id="result" hidden aria-live="polite"></pre></section></div>
+<section id="bench"><small>03　 EVALUATION</small><h2>Short requests</h2><p>40 held-out requests · 32 action labels · 12 unsupported. Each model suggests at most one tool. Policy rules are excluded.</p>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Micro-F1</th><th>Macro-F1</th><th>Precision</th><th>Recall</th><th>Coverage</th><th>Unsupported</th><th>Median ms</th></tr></thead><tbody id="stats"></tbody></table></div>
+<p>The 60% cutoff selected on 12 validation examples reduced recall on this challenge. Latency measures local Python inference, excluding startup.</p>
+<h3>Original Sierra τ-bench study</h3><p>115 longer test goals • Top-one micro-F1 0.614 vs 0.279 for frequency. Separate data and task. The original model suggested a tool on all 12 unsupported goals.</p></section>
+<footer>No LLM, real orders or payment connections. Use fictional requests only.</footer></main><script src="app.js"></script></html>
