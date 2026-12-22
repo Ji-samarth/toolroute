@@ -41,7 +41,7 @@ function run(){
   let reason="";
   if(/\b(not|never|don.t|avoid|stop|without)\b/i.test(text)) reason="Possible negation. Clarify the request.";
   else if(/\b(and|or|then|also)\b/i.test(text)) reason="Possible compound request. Try one change at a time.";
-  else if(/\b(status|track\w*|where|when|policy|show|how|eta)\b/i.test(text)) reason="Possible information request. Lookups are outside the action set.";
+  else if(/\b(status|track\w*|where|when|policy|show|see|view|check|display|list|get info|how|eta)\b/i.test(text)) reason="Possible information request. Lookups are outside the action set.";
   else if(i===6) reason="The classifier ranked no action first.";
   else if(p<model.threshold) reason="Top score below the 60% validation cutoff. Clarify the intended change.";
   $("decision").textContent=reason?"No tool selected":tools[i][0];
