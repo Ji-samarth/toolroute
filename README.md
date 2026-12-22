@@ -1,6 +1,6 @@
 # ToolRoute | Which retail tool fits a customer's goal?
 
-An offline, Codex-assisted adaptation of [Sierra's τ-bench](https://github.com/sierra-research/tau-bench/tree/main/tau_bench/envs/retail). Given the benchmark's full scenario description, rank six possible order changes. This is a supervised classification study. It does not run a conversational agent, invoke tools or change orders.
+Rank six retail actions from text with TF-IDF and logistic regression. On 115 Sierra retail goals, top-one micro-F1 reached 0.614 versus 0.279 for the frequency baseline. Run the example below to inspect predictions without touching orders.
 
 ## Run locally
 Tested on Python 3.14. No paid services or keys.
@@ -53,3 +53,7 @@ Sierra provides the fictional retail instructions and reference action lists und
 Only 14 goals clear 0.90. The separate short-query snapshot in `test_short.py` illustrates why even this cutoff is risky. It abstains for “Book a flight” and correctly ranks cancellation for “Cancel my order”. It misroutes “Change my shipping address” to item edits and “What is my order status?” to cancellation. Passing tests preserve these observations, including two errors. Do not use these scores for authorization.
 
 `mock.dispatch` is deliberately disconnected from predictions. It accepts a Preview for DEMO-1 and an explicit boolean confirmation. Only cancellation with an empty argument and shipping changes to Home or Office yield mock text. Everything else is refused. Run `python -m unittest -v test_short` to exercise the simulated cases.
+
+## Acknowledgements
+
+This Codex-assisted study adapts [Sierra τ-bench](https://github.com/sierra-research/tau-bench) under the included MIT license.
