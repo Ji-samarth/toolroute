@@ -10,24 +10,6 @@ const tools = [
   ["No action"]
 ];
 let model, selection = null;
-function rank(text) {
-  // Count character n-grams, apply fitted IDF and normalize just as in study.py.
-  const vec = new Map();
-  const chars = Array.from(text.toLowerCase().replace(/\s\s+/gu," "));
-  for (let n=3;n<=5;n++) {
-    for (let i=0;i+n<=chars.length;i++) {
-      const term=chars.slice(i,i+n).join("");
-      if (Object.hasOwn(model.terms,term)) vec.set(term,(vec.get(term)||0)+model.terms[term]);
-    }
-  }
-  const norm = Math.hypot(...vec.values()) || 1;
-  const logits = model.intercept.slice();
-  Object.keys(model.terms).forEach((term,j)=>{
-    if (vec.has(term)) logits.forEach((_,i)=>logits[i]+=model.weights[i][j]*vec.get(term)/norm);
-  });
-  const exp=logits.map(x=>Math.exp(x-Math.max(...logits)));
-  return exp.map((v,i)=>({i,p:v/exp.reduce((a,b)=>a+b)})).sort((a,b)=>b.p-a.p);
-}
 function invalidate(){
   selection=null;
   $("output").hidden=true;
@@ -51,7 +33,7 @@ function run(){
   }
   $("output").hidden=false;
   $("result").hidden=true;
-  const scores=rank(text);
+  const scores=rank(text, model);
   $("scores").innerHTML=scores.map(({i,p})=>
     '<div class="rank">'+tools[i][0]+'<div class="track"><div style="width:'+p*100+'%"></div></div><span>'+(p*100).toFixed(1)+'%</span></div>'
   ).join("");

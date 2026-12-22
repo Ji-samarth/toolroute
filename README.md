@@ -1,7 +1,46 @@
-# ToolRoute | Which retail tool fits a customer's goal?
+# ToolRoute
 
-Rank six retail actions from text with TF-IDF and logistic regression. On 115 Sierra retail goals, top-one micro-F1 reached 0.614 versus 0.279 for the frequency baseline. Run the example below to inspect predictions without touching orders.
+Rank retail requests locally and inspect a simulated order change before confirming it. A character TF-IDF classifier with a no-action class reached **0.862 micro-F1** on 40 short requests, compared with 0.389 for the original scenario model. The demo uses a stricter validation cutoff that scored **0.565** on those same requests. The separate Sierra study below retains its original 0.614 score.
 
+**[Try the live sandbox](https://ji-samarth.github.io/toolroute/)** · [Mobile view](assets/mobile.png) · [CI](https://github.com/Ji-samarth/toolroute/actions/workflows/tests.yml)
+
+![Offline ranking](https://github.com/Ji-samarth/toolroute/actions/workflows/tests.yml/badge.svg)
+
+Try “Change my shipping address”, choose a fictional destination, then confirm or reject. Compare with “What is my order status?” to see why an information request should not change anything.
+
+![Live tool ranking and confirmation](assets/desktop.png)
+
+## Browser pipeline
+
+    English request → character 3–5 grams → TF-IDF → seven logistic scores
+       → policy checks → abstain or choose one of six actions
+       → validate synthetic arguments → confirm or reject → simulated JSON
+
+Run `python -m http.server 8000 --directory docs` from the repository and open http://localhost:8000. For hosting, publish main /docs on GitHub Pages. No API key, server inference or LLM. The static client fetches model weights and results once. Requests stay in memory. Use fictional text only.
+
+The original model learned from much longer scenario descriptions. Short commands often lack their contextual cues. The demo trains separately on 88 original examples including 28 no-action requests. The policy checks for possible negation, information requests and compounds using simple English patterns. These rules can miss phrasing or reject valid requests. Arguments come from a fixed menu, never from real account data. Confirming a preview for DEMO-1 only produces a JSON response.
+
+## Short-query experiment
+
+The challenge was frozen at dc82480 before training. Forty hand-written prompts include misspellings, paraphrases, 12 unsupported cases and four compounds. The 32 action labels include both alternatives for one ambiguous request. A top-one hit can receive partial credit on compounds. This small author-designed sample cannot establish real-world accuracy.
+
+| Method | Micro-F1 | Macro-F1 | Precision | Recall | Coverage | Unsupported routed | Median ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Original | .389 | .388 | .350 | .438 | 100% | 12/12 | .232 |
+| Linear SVM | .820 | .823 | .862 | .781 | 72.5% | 2/12 | .117 |
+| Short logistic | .862 | .859 | .962 | .781 | 65% | 1/12 | .128 |
+| Short logistic ≥ .60 | .565 | .540 | .929 | .406 | 35% | 1/12 | .131 |
+| MiniLM nearest cosine | .767 | .757 | .821 | .719 | 70% | 2/12 | 21.745 |
+
+The validation grid selected the highest tied micro-F1 cutoff on 12 independent prompts. It reduced coverage and precision on the challenge without reducing unsupported routing. The demo keeps this preselected operating point and adds explicit policy checks. Table scores exclude policy rules. Scores are uncalibrated. Timing covers individual Python CPU queries after model loading on Apple Silicon, one pass in file order.
+
+[Confusion matrices](docs/results.json) count each actual label once against the top selection. Both axes use cancel, exchange, address, items, payment, return, no action. [Challenge labels](challenge.tsv) use indices 0–5 in that order, with a dash for no action.
+
+After installing the original dependencies and preparing Sierra below, run `python study.py` to export the browser model. Run `python study.py --test` for the comparisons and `node test_rank.cjs` for browser ranking regression tests. To include optional embedding results, first install sentence-transformers in a separate environment with sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 cached, then run `python semantic.py` there. It stores nearest training indices and timings locally. Recompute after any fixture change.
+
+Next steps include independent human-written negatives, multilingual evaluation and confidence calibration on a larger validation split.
+
+## Original scenario benchmark
 ## Run locally
 Tested on Python 3.14. No paid services or keys.
 
