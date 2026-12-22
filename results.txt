@@ -1,0 +1,14 @@
+Threshold chosen on dev: 0.2
+Test goals: 115 in-scope labels: 136 no matching label: 12
+Most frequent {'micro_f1': 0.2789, 'macro_f1': 0.0778, 'exact_sets': 15, 'predicted': 115, 'correct': 35, 'missed': 101}
+Top one {'micro_f1': 0.6135, 'macro_f1': 0.4389, 'exact_sets': 56, 'predicted': 115, 'correct': 77, 'missed': 59}
+Dev threshold {'micro_f1': 0.5183, 'macro_f1': 0.451, 'exact_sets': 15, 'predicted': 300, 'correct': 113, 'missed': 23}
+Tool, actual, suggested, correct
+cancel_pending_order 18 50 16
+exchange_delivered_order_items 30 72 30
+modify_pending_order_address 20 17 8
+modify_pending_order_items 35 72 27
+modify_pending_order_payment 1 15 1
+return_delivered_order_items 32 74 31
+False suggestions on out-of-scope goals: 12
+Exact train/test goal overlap: 0
