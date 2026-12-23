@@ -73,7 +73,7 @@ Micro-F1 pools tool decisions. Macro-F1 weights each tool equally. The cutoff re
 This is a derived benchmark with privileged scenario instructions, not a score on the official interactive τ-bench. Do not compare it to agent success rates.
 
 ## Provenance
-Sierra provides the fictional retail instructions and reference action lists under the MIT licence in LICENSE. Run `python prepare.py` online once to fetch three files at revision `59a200c6d575d595120f1cb70fea53cef0632f6b`, check SHA-256 and parse literal fields without executing upstream code. For offline preparation pass a local path to that revision's retail directory. Generated JSON stays outside Git. Codex generated the extraction, ranking, evaluation and tests, including the following extensions.
+Sierra provides the fictional retail instructions and reference action lists under the MIT licence in LICENSE. Run `python prepare.py` online once to fetch three files at revision `59a200c6d575d595120f1cb70fea53cef0632f6b`, check SHA-256 and parse literal fields without executing upstream code. For offline preparation pass a local path to that revision's retail directory. Generated JSON stays outside Git.
 
 ## When should the ranker abstain?
 
@@ -95,4 +95,4 @@ Only 14 goals clear 0.90. The separate short-query snapshot in `test_short.py` i
 
 ## Acknowledgements
 
-This Codex-assisted study adapts [Sierra τ-bench](https://github.com/sierra-research/tau-bench) under the included MIT license.
+This study adapts [Sierra τ-bench](https://github.com/sierra-research/tau-bench) under the included MIT license.
