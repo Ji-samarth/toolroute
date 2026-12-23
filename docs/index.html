@@ -1,21 +1,179 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ToolRoute • Retail intent lab</title>
-<link href="style.css" rel="stylesheet">
-<header><nav><strong><svg viewBox="0 0 32 32" width="33" height="33"><rect width="32" height="32" rx="9" fill="#5538ce"/><path d="M8 23V10m0 10q11 0 15-11m-6 0h6v6" fill="none" stroke="white" stroke-width="3"/></svg>ToolRoute</strong><a href="#bench">Benchmarks</a><a href="https://github.com/Ji-samarth/toolroute">GitHub ↗</a></nav></header>
-<main>
-<small>RETAIL INTENT LAB</small>
-<h1>Route a customer request</h1>
-<p>Rank six order tools and review a simulated action. Everything runs in this browser.</p>
-<form id="form"><label for="q">Customer request</label><div class="entry"><input id="q" maxlength="240" value="Change my shipping address" autocomplete="off"><button id="route" disabled>Loading…</button></div>
-<div id="samples"></div></form>
-<div id="message" role="status">Loading model…</div>
-<div class="grid" id="output" hidden>
-<section><small>01　 MODEL</small><h2>Candidate scores</h2><div id="scores"></div><p>Character TF-IDF + logistic regression. Scores include a no-action class and are uncalibrated.</p></section>
-<section><small>02　 POLICY</small><h2 id="decision"></h2><p id="why"></p>
-<div id="review"><label for="arg" id="field"></label><select id="arg"></select><pre id="preview"></pre><div class="buttons"><button id="confirm">Confirm simulation</button><button id="reject">Reject</button></div></div>
-<pre id="result" hidden aria-live="polite"></pre></section></div>
-<section id="bench"><small>03　 EVALUATION</small><h2>Short requests</h2><p>40 held-out requests · 32 action labels · 12 unsupported. Each model suggests at most one tool. Policy rules are excluded.</p>
-<div class="scroll"><table><thead><tr><th>Method</th><th>Micro-F1</th><th>Macro-F1</th><th>Precision</th><th>Recall</th><th>Coverage</th><th>Unsupported</th><th>Median ms</th></tr></thead><tbody id="stats"></tbody></table></div>
-<p>The 60% cutoff selected on 12 validation examples reduced recall on this challenge. Latency measures local Python inference, excluding startup.</p>
-<h3>Original Sierra τ-bench study</h3><p>115 longer test goals • Top-one micro-F1 0.614 vs 0.279 for frequency. Separate data and task. The original model suggested a tool on all 12 unsupported goals.</p></section>
-<footer>No LLM, real orders or payment connections. Use fictional requests only.</footer></main><script src="rank.js"></script><script src="app.js"></script></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore a retail intent classifier, its refusal policy and six fictional order tools."
+    />
+    <title>ToolRoute · Intent routing lab</title>
+    <link href="style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong
+          ><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#5538ce" />
+            <path
+              d="M8 23V10m0 10q11 0 15-11m-6 0h6v6"
+              fill="none"
+              stroke="white"
+              stroke-width="3"
+            /></svg
+          >ToolRoute</strong
+        >
+        <a href="#bench">Evaluation</a
+        ><a href="https://github.com/Ji-samarth/toolroute">GitHub ↗</a>
+      </nav>
+    </header>
+    <main>
+      <div class="hero">
+        <div>
+          <small>Retail intent lab</small>
+          <h1>Should this order change?</h1>
+          <p>
+            Compare the model’s prediction with the final decision. Try
+            fictional requests only.
+          </p>
+        </div>
+        <span class="local">● &nbsp; Browser only</span>
+      </div>
+      <form id="form">
+        <div class="line">
+          <label for="q">Customer request</label>
+          <label class="compact"
+            >Policy
+            <select id="mode">
+              <option value="2">Balanced</option>
+              <option value="10">Cautious</option>
+            </select></label
+          >
+        </div>
+        <div class="entry">
+          <input
+            id="q"
+            maxlength="240"
+            value="Change my shipping address"
+            autocomplete="off"
+          /><button id="route" disabled>Loading…</button>
+        </div>
+        <div id="samples"></div>
+      </form>
+      <div id="message" role="status"></div>
+      <div class="grid" id="output" hidden>
+        <section>
+          <small>01 &nbsp; Classifier</small>
+          <h2>Top predictions</h2>
+          <div id="scores"></div>
+          <details>
+            <summary>All 12 intent scores</summary>
+            <div id="allScores"></div>
+          </details>
+          <p>
+            Two logistic models combine word and character patterns. The scores
+            use temperature scaling and can still be overconfident.
+          </p>
+          <div class="timing" id="timing"></div>
+        </section>
+        <section>
+          <div class="line">
+            <small>02 &nbsp; Routing policy</small><span id="state"></span>
+          </div>
+          <h2 id="decision" aria-live="polite"></h2>
+          <p id="why"></p>
+          <div id="review">
+            <label for="arg" id="field"></label
+            ><select id="arg"></select>
+            <pre id="preview"></pre>
+            <div class="buttons">
+              <button type="button" id="confirm">Confirm simulation</button
+              ><button type="button" id="reject">Reject</button>
+            </div>
+          </div>
+          <div id="clarify" hidden>
+            <h3>Need a change?</h3>
+            <p>
+              State one action explicitly. For example, “Change my shipping
+              address”. The demo cannot look up existing orders.
+            </p>
+          </div>
+          <pre id="result" hidden aria-live="polite"></pre>
+        </section>
+      </div>
+      <section id="bench">
+        <small>03 &nbsp; Evaluation</small>
+        <h2>What does caution cost?</h2>
+        <p>
+          144 synthetic requests, including 72 that should receive no action.
+          These cases informed policy changes. Use the results to diagnose
+          behavior, not to predict customer outcomes.
+        </p>
+        <div class="cards" id="cards"></div>
+        <div
+          class="scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Evaluation table"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Precision</th>
+                <th>Recall</th>
+                <th>Micro-F1</th>
+                <th>Macro-F1</th>
+                <th>Coverage</th>
+                <th>False routes¹</th>
+              </tr>
+            </thead>
+            <tbody id="stats"></tbody>
+          </table>
+        </div>
+        <p>
+          ¹ Proposals on the 72 no-action requests. Coverage counts every
+          proposed tool. Balanced pricing counts one wrong proposal as two
+          missed changes. Cautious pricing counts it as ten. These are
+          illustrative costs.
+        </p>
+        <details>
+          <summary>Inspect mistakes and limitations</summary>
+          <p>
+            These incorrect proposals occurred under the balanced policy. Review
+            is required even for high scores.
+          </p>
+          <ul id="mistakes"></ul>
+          <p>
+            The earlier classifier used different training examples and a single
+            no-action class. Compare the word and character rows to isolate
+            feature choice.
+            <a href="evaluation.json"
+              >Download metrics and confusion matrices</a
+            >
+          </p>
+        </details>
+        <details>
+          <summary>Earlier studies</summary>
+          <p>
+            On a separate 40-request set, the earlier character model scored
+            0.862 micro-F1, dropping to 0.565 with its cutoff. On 115 longer
+            Sierra τ-bench goals, the original model scored 0.614 against 0.279
+            for frequency. Different tasks and splits make these scores
+            unsuitable for direct comparison.
+          </p>
+        </details>
+      </section>
+      <footer>
+        Only a local simulation. No LLM, account access, order updates or
+        payments.
+        <a href="https://github.com/Ji-samarth/toolroute#reproduce"
+          >Reproduce the experiments ↗</a
+        >
+      </footer>
+    </main>
+    <script src="policy.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

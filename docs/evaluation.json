@@ -1,108 +1,675 @@
 {
-  "train": 1762,
+  "train": 2410,
   "calibration": 72,
   "policy": 72,
-  "curve": [
+  "fits": [
     {
-      "threshold": 0.25,
-      "errors": 6,
-      "missed": 2,
-      "loss": 32
+      "wordWeight": 0,
+      "temperature": 0.5426125365222908,
+      "best": {
+        "threshold": 0.25,
+        "errors": 1,
+        "missed": 6,
+        "loss": 8
+      },
+      "curve": [
+        {
+          "threshold": 0.25,
+          "errors": 1,
+          "missed": 6,
+          "loss": 8
+        },
+        {
+          "threshold": 0.3,
+          "errors": 1,
+          "missed": 6,
+          "loss": 8
+        },
+        {
+          "threshold": 0.35,
+          "errors": 1,
+          "missed": 6,
+          "loss": 8
+        },
+        {
+          "threshold": 0.4,
+          "errors": 1,
+          "missed": 6,
+          "loss": 8
+        },
+        {
+          "threshold": 0.45,
+          "errors": 1,
+          "missed": 6,
+          "loss": 8
+        },
+        {
+          "threshold": 0.5,
+          "errors": 1,
+          "missed": 6,
+          "loss": 8
+        },
+        {
+          "threshold": 0.55,
+          "errors": 1,
+          "missed": 6,
+          "loss": 8
+        },
+        {
+          "threshold": 0.6,
+          "errors": 1,
+          "missed": 6,
+          "loss": 8
+        },
+        {
+          "threshold": 0.65,
+          "errors": 1,
+          "missed": 10,
+          "loss": 12
+        },
+        {
+          "threshold": 0.7,
+          "errors": 1,
+          "missed": 10,
+          "loss": 12
+        },
+        {
+          "threshold": 0.75,
+          "errors": 0,
+          "missed": 12,
+          "loss": 12
+        },
+        {
+          "threshold": 0.8,
+          "errors": 0,
+          "missed": 13,
+          "loss": 13
+        },
+        {
+          "threshold": 0.85,
+          "errors": 0,
+          "missed": 13,
+          "loss": 13
+        },
+        {
+          "threshold": 0.9,
+          "errors": 0,
+          "missed": 16,
+          "loss": 16
+        },
+        {
+          "threshold": 0.95,
+          "errors": 0,
+          "missed": 22,
+          "loss": 22
+        }
+      ],
+      "choices": {
+        "1": {
+          "threshold": 0.25,
+          "errors": 1,
+          "missed": 6,
+          "loss": 7
+        },
+        "2": {
+          "threshold": 0.25,
+          "errors": 1,
+          "missed": 6,
+          "loss": 8
+        },
+        "5": {
+          "threshold": 0.25,
+          "errors": 1,
+          "missed": 6,
+          "loss": 11
+        },
+        "10": {
+          "threshold": 0.75,
+          "errors": 0,
+          "missed": 12,
+          "loss": 12
+        }
+      },
+      "calibrationLogLoss": [
+        0.7579791170079405,
+        0.6099905305363938
+      ]
     },
     {
-      "threshold": 0.3,
-      "errors": 6,
-      "missed": 2,
-      "loss": 32
+      "wordWeight": 0.25,
+      "temperature": 0.5279464456665289,
+      "best": {
+        "threshold": 0.25,
+        "errors": 1,
+        "missed": 5,
+        "loss": 7
+      },
+      "curve": [
+        {
+          "threshold": 0.25,
+          "errors": 1,
+          "missed": 5,
+          "loss": 7
+        },
+        {
+          "threshold": 0.3,
+          "errors": 1,
+          "missed": 5,
+          "loss": 7
+        },
+        {
+          "threshold": 0.35,
+          "errors": 1,
+          "missed": 5,
+          "loss": 7
+        },
+        {
+          "threshold": 0.4,
+          "errors": 1,
+          "missed": 5,
+          "loss": 7
+        },
+        {
+          "threshold": 0.45,
+          "errors": 1,
+          "missed": 5,
+          "loss": 7
+        },
+        {
+          "threshold": 0.5,
+          "errors": 1,
+          "missed": 7,
+          "loss": 9
+        },
+        {
+          "threshold": 0.55,
+          "errors": 1,
+          "missed": 7,
+          "loss": 9
+        },
+        {
+          "threshold": 0.6,
+          "errors": 1,
+          "missed": 7,
+          "loss": 9
+        },
+        {
+          "threshold": 0.65,
+          "errors": 1,
+          "missed": 7,
+          "loss": 9
+        },
+        {
+          "threshold": 0.7,
+          "errors": 1,
+          "missed": 8,
+          "loss": 10
+        },
+        {
+          "threshold": 0.75,
+          "errors": 1,
+          "missed": 10,
+          "loss": 12
+        },
+        {
+          "threshold": 0.8,
+          "errors": 0,
+          "missed": 11,
+          "loss": 11
+        },
+        {
+          "threshold": 0.85,
+          "errors": 0,
+          "missed": 12,
+          "loss": 12
+        },
+        {
+          "threshold": 0.9,
+          "errors": 0,
+          "missed": 14,
+          "loss": 14
+        },
+        {
+          "threshold": 0.95,
+          "errors": 0,
+          "missed": 18,
+          "loss": 18
+        }
+      ],
+      "choices": {
+        "1": {
+          "threshold": 0.25,
+          "errors": 1,
+          "missed": 5,
+          "loss": 6
+        },
+        "2": {
+          "threshold": 0.25,
+          "errors": 1,
+          "missed": 5,
+          "loss": 7
+        },
+        "5": {
+          "threshold": 0.25,
+          "errors": 1,
+          "missed": 5,
+          "loss": 10
+        },
+        "10": {
+          "threshold": 0.8,
+          "errors": 0,
+          "missed": 11,
+          "loss": 11
+        }
+      },
+      "calibrationLogLoss": [
+        0.7167536195278404,
+        0.555674922189336
+      ]
     },
     {
-      "threshold": 0.35,
-      "errors": 5,
-      "missed": 2,
-      "loss": 27
+      "wordWeight": 0.5,
+      "temperature": 0.5487946458293346,
+      "best": {
+        "threshold": 0.25,
+        "errors": 1,
+        "missed": 6,
+        "loss": 8
+      },
+      "curve": [
+        {
+          "threshold": 0.25,
+          "errors": 1,
+          "missed": 6,
+          "loss": 8
+        },
+        {
+          "threshold": 0.3,
+          "errors": 1,
+          "missed": 6,
+          "loss": 8
+        },
+        {
+          "threshold": 0.35,
+          "errors": 1,
+          "missed": 6,
+          "loss": 8
+        },
+        {
+          "threshold": 0.4,
+          "errors": 1,
+          "missed": 6,
+          "loss": 8
+        },
+        {
+          "threshold": 0.45,
+          "errors": 1,
+          "missed": 6,
+          "loss": 8
+        },
+        {
+          "threshold": 0.5,
+          "errors": 1,
+          "missed": 6,
+          "loss": 8
+        },
+        {
+          "threshold": 0.55,
+          "errors": 1,
+          "missed": 6,
+          "loss": 8
+        },
+        {
+          "threshold": 0.6,
+          "errors": 1,
+          "missed": 7,
+          "loss": 9
+        },
+        {
+          "threshold": 0.65,
+          "errors": 1,
+          "missed": 7,
+          "loss": 9
+        },
+        {
+          "threshold": 0.7,
+          "errors": 1,
+          "missed": 9,
+          "loss": 11
+        },
+        {
+          "threshold": 0.75,
+          "errors": 1,
+          "missed": 9,
+          "loss": 11
+        },
+        {
+          "threshold": 0.8,
+          "errors": 0,
+          "missed": 10,
+          "loss": 10
+        },
+        {
+          "threshold": 0.85,
+          "errors": 0,
+          "missed": 12,
+          "loss": 12
+        },
+        {
+          "threshold": 0.9,
+          "errors": 0,
+          "missed": 13,
+          "loss": 13
+        },
+        {
+          "threshold": 0.95,
+          "errors": 0,
+          "missed": 16,
+          "loss": 16
+        }
+      ],
+      "choices": {
+        "1": {
+          "threshold": 0.25,
+          "errors": 1,
+          "missed": 6,
+          "loss": 7
+        },
+        "2": {
+          "threshold": 0.25,
+          "errors": 1,
+          "missed": 6,
+          "loss": 8
+        },
+        "5": {
+          "threshold": 0.8,
+          "errors": 0,
+          "missed": 10,
+          "loss": 10
+        },
+        "10": {
+          "threshold": 0.8,
+          "errors": 0,
+          "missed": 10,
+          "loss": 10
+        }
+      },
+      "calibrationLogLoss": [
+        0.6981310547317497,
+        0.5494451719804672
+      ]
     },
     {
-      "threshold": 0.4,
-      "errors": 5,
-      "missed": 2,
-      "loss": 27
+      "wordWeight": 0.75,
+      "temperature": 0.587621216434842,
+      "best": {
+        "threshold": 0.25,
+        "errors": 1,
+        "missed": 6,
+        "loss": 8
+      },
+      "curve": [
+        {
+          "threshold": 0.25,
+          "errors": 1,
+          "missed": 6,
+          "loss": 8
+        },
+        {
+          "threshold": 0.3,
+          "errors": 1,
+          "missed": 6,
+          "loss": 8
+        },
+        {
+          "threshold": 0.35,
+          "errors": 1,
+          "missed": 6,
+          "loss": 8
+        },
+        {
+          "threshold": 0.4,
+          "errors": 1,
+          "missed": 6,
+          "loss": 8
+        },
+        {
+          "threshold": 0.45,
+          "errors": 1,
+          "missed": 6,
+          "loss": 8
+        },
+        {
+          "threshold": 0.5,
+          "errors": 1,
+          "missed": 6,
+          "loss": 8
+        },
+        {
+          "threshold": 0.55,
+          "errors": 1,
+          "missed": 6,
+          "loss": 8
+        },
+        {
+          "threshold": 0.6,
+          "errors": 1,
+          "missed": 8,
+          "loss": 10
+        },
+        {
+          "threshold": 0.65,
+          "errors": 1,
+          "missed": 8,
+          "loss": 10
+        },
+        {
+          "threshold": 0.7,
+          "errors": 1,
+          "missed": 9,
+          "loss": 11
+        },
+        {
+          "threshold": 0.75,
+          "errors": 1,
+          "missed": 9,
+          "loss": 11
+        },
+        {
+          "threshold": 0.8,
+          "errors": 0,
+          "missed": 11,
+          "loss": 11
+        },
+        {
+          "threshold": 0.85,
+          "errors": 0,
+          "missed": 12,
+          "loss": 12
+        },
+        {
+          "threshold": 0.9,
+          "errors": 0,
+          "missed": 13,
+          "loss": 13
+        },
+        {
+          "threshold": 0.95,
+          "errors": 0,
+          "missed": 18,
+          "loss": 18
+        }
+      ],
+      "choices": {
+        "1": {
+          "threshold": 0.25,
+          "errors": 1,
+          "missed": 6,
+          "loss": 7
+        },
+        "2": {
+          "threshold": 0.25,
+          "errors": 1,
+          "missed": 6,
+          "loss": 8
+        },
+        "5": {
+          "threshold": 0.8,
+          "errors": 0,
+          "missed": 11,
+          "loss": 11
+        },
+        "10": {
+          "threshold": 0.8,
+          "errors": 0,
+          "missed": 11,
+          "loss": 11
+        }
+      },
+      "calibrationLogLoss": [
+        0.7001869274204546,
+        0.5759983363215372
+      ]
     },
     {
-      "threshold": 0.45,
-      "errors": 4,
-      "missed": 4,
-      "loss": 24
-    },
-    {
-      "threshold": 0.5,
-      "errors": 4,
-      "missed": 5,
-      "loss": 25
-    },
-    {
-      "threshold": 0.55,
-      "errors": 4,
-      "missed": 6,
-      "loss": 26
-    },
-    {
-      "threshold": 0.6,
-      "errors": 4,
-      "missed": 6,
-      "loss": 26
-    },
-    {
-      "threshold": 0.65,
-      "errors": 3,
-      "missed": 7,
-      "loss": 22
-    },
-    {
-      "threshold": 0.7,
-      "errors": 3,
-      "missed": 8,
-      "loss": 23
-    },
-    {
-      "threshold": 0.75,
-      "errors": 1,
-      "missed": 9,
-      "loss": 14
-    },
-    {
-      "threshold": 0.8,
-      "errors": 1,
-      "missed": 12,
-      "loss": 17
-    },
-    {
-      "threshold": 0.85,
-      "errors": 1,
-      "missed": 13,
-      "loss": 18
-    },
-    {
-      "threshold": 0.9,
-      "errors": 1,
-      "missed": 14,
-      "loss": 19
-    },
-    {
-      "threshold": 0.95,
-      "errors": 1,
-      "missed": 20,
-      "loss": 25
+      "wordWeight": 1,
+      "temperature": 0.6371217780042113,
+      "best": {
+        "threshold": 0.4,
+        "errors": 1,
+        "missed": 6,
+        "loss": 8
+      },
+      "curve": [
+        {
+          "threshold": 0.25,
+          "errors": 2,
+          "missed": 5,
+          "loss": 9
+        },
+        {
+          "threshold": 0.3,
+          "errors": 2,
+          "missed": 5,
+          "loss": 9
+        },
+        {
+          "threshold": 0.35,
+          "errors": 2,
+          "missed": 5,
+          "loss": 9
+        },
+        {
+          "threshold": 0.4,
+          "errors": 1,
+          "missed": 6,
+          "loss": 8
+        },
+        {
+          "threshold": 0.45,
+          "errors": 1,
+          "missed": 6,
+          "loss": 8
+        },
+        {
+          "threshold": 0.5,
+          "errors": 1,
+          "missed": 7,
+          "loss": 9
+        },
+        {
+          "threshold": 0.55,
+          "errors": 1,
+          "missed": 7,
+          "loss": 9
+        },
+        {
+          "threshold": 0.6,
+          "errors": 1,
+          "missed": 7,
+          "loss": 9
+        },
+        {
+          "threshold": 0.65,
+          "errors": 1,
+          "missed": 9,
+          "loss": 11
+        },
+        {
+          "threshold": 0.7,
+          "errors": 1,
+          "missed": 10,
+          "loss": 12
+        },
+        {
+          "threshold": 0.75,
+          "errors": 1,
+          "missed": 10,
+          "loss": 12
+        },
+        {
+          "threshold": 0.8,
+          "errors": 0,
+          "missed": 11,
+          "loss": 11
+        },
+        {
+          "threshold": 0.85,
+          "errors": 0,
+          "missed": 12,
+          "loss": 12
+        },
+        {
+          "threshold": 0.9,
+          "errors": 0,
+          "missed": 13,
+          "loss": 13
+        },
+        {
+          "threshold": 0.95,
+          "errors": 0,
+          "missed": 18,
+          "loss": 18
+        }
+      ],
+      "choices": {
+        "1": {
+          "threshold": 0.4,
+          "errors": 1,
+          "missed": 6,
+          "loss": 7
+        },
+        "2": {
+          "threshold": 0.4,
+          "errors": 1,
+          "missed": 6,
+          "loss": 8
+        },
+        "5": {
+          "threshold": 0.8,
+          "errors": 0,
+          "missed": 11,
+          "loss": 11
+        },
+        "10": {
+          "threshold": 0.8,
+          "errors": 0,
+          "missed": 11,
+          "loss": 11
+        }
+      },
+      "calibrationLogLoss": [
+        0.7202159914396926,
+        0.6252898924819589
+      ]
     }
   ],
-  "temperature": 0.5177864000115819,
-  "threshold": 0.75,
-  "calibrationLogLoss": [
-    0.8412516467106562,
-    0.6710007342185493
-  ],
+  "wordWeight": 0.25,
+  "temperature": 0.5279464456665289,
+  "threshold": 0.25,
   "testLogLoss": [
-    1.248990794739751,
-    1.2704062108820995
+    1.1388405750634938,
+    1.1292180692407416
   ],
   "classOrder": [
     "cancel",
@@ -128,7 +695,7 @@
       "recall": 0.6806,
       "microF1": 0.5104,
       "macroF1": 0.505,
-      "loss": 365,
+      "loss": 152,
       "refusals": {
         "inquiry": 10,
         "negated": 9,
@@ -204,21 +771,21 @@
       ]
     },
     "Word features": {
-      "predicted": 77,
+      "predicted": 79,
       "correct": 55,
-      "unsupported": 19,
-      "coverage": 0.5347,
-      "precision": 0.7143,
+      "unsupported": 20,
+      "coverage": 0.5486,
+      "precision": 0.6962,
       "recall": 0.7639,
-      "microF1": 0.7383,
-      "macroF1": 0.7376,
-      "loss": 124,
+      "microF1": 0.7285,
+      "macroF1": 0.7299,
+      "loss": 61,
       "refusals": {
         "inquiry": 2,
-        "negated": 4,
+        "negated": 3,
         "completed": 3,
-        "compound": 1,
-        "other": 4,
+        "compound": 2,
+        "other": 5,
         "ambiguous": 5
       },
       "confusion": [
@@ -233,18 +800,18 @@
         ],
         [
           0,
-          10,
-          0,
+          9,
+          1,
           0,
           0,
           0,
           2
         ],
         [
-          0,
+          1,
           0,
           8,
-          1,
+          0,
           0,
           0,
           3
@@ -263,45 +830,129 @@
           0,
           0,
           0,
-          10,
+          11,
           0,
-          2
+          1
         ],
         [
           0,
+          0,
+          0,
+          0,
           1,
-          0,
-          0,
-          0,
           10,
           1
         ],
         [
           4,
           3,
-          5,
+          6,
           1,
-          2,
-          4,
-          53
+          3,
+          3,
+          52
         ]
       ]
     },
     "Character features": {
-      "predicted": 56,
-      "correct": 41,
-      "unsupported": 14,
-      "coverage": 0.3889,
-      "precision": 0.7321,
-      "recall": 0.5694,
-      "microF1": 0.6406,
-      "macroF1": 0.6382,
-      "loss": 105,
+      "predicted": 71,
+      "correct": 49,
+      "unsupported": 19,
+      "coverage": 0.4931,
+      "precision": 0.6901,
+      "recall": 0.6806,
+      "microF1": 0.6853,
+      "macroF1": 0.6868,
+      "loss": 64,
       "refusals": {
         "inquiry": 3,
-        "negated": 2,
-        "completed": 1,
-        "compound": 0,
+        "negated": 4,
+        "completed": 3,
+        "compound": 1,
+        "other": 4,
+        "ambiguous": 4
+      },
+      "confusion": [
+        [
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          7,
+          1,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          1,
+          9,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          8,
+          3
+        ],
+        [
+          4,
+          3,
+          6,
+          1,
+          3,
+          2,
+          53
+        ]
+      ]
+    },
+    "Blended model": {
+      "predicted": 72,
+      "correct": 50,
+      "unsupported": 18,
+      "coverage": 0.5,
+      "precision": 0.6944,
+      "recall": 0.6944,
+      "microF1": 0.6944,
+      "macroF1": 0.6956,
+      "loss": 62,
+      "refusals": {
+        "inquiry": 2,
+        "negated": 4,
+        "completed": 3,
+        "compound": 1,
         "other": 4,
         "ambiguous": 4
       },
@@ -312,26 +963,26 @@
           0,
           0,
           0,
-          0,
-          5
+          1,
+          4
         ],
         [
           0,
-          6,
+          8,
           0,
           0,
           0,
           0,
-          6
+          4
         ],
         [
+          1,
           0,
-          0,
-          6,
+          7,
           1,
           0,
           0,
-          5
+          3
         ],
         [
           0,
@@ -347,6 +998,174 @@
           0,
           0,
           0,
+          10,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          9,
+          2
+        ],
+        [
+          4,
+          3,
+          6,
+          1,
+          3,
+          1,
+          54
+        ]
+      ]
+    },
+    "With calibrated cutoff": {
+      "predicted": 72,
+      "correct": 50,
+      "unsupported": 18,
+      "coverage": 0.5,
+      "precision": 0.6944,
+      "recall": 0.6944,
+      "microF1": 0.6944,
+      "macroF1": 0.6956,
+      "loss": 62,
+      "refusals": {
+        "inquiry": 2,
+        "negated": 4,
+        "completed": 3,
+        "compound": 1,
+        "other": 4,
+        "ambiguous": 4
+      },
+      "confusion": [
+        [
+          7,
+          0,
+          0,
+          0,
+          0,
+          1,
+          4
+        ],
+        [
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          1,
+          0,
+          7,
+          1,
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          9,
+          2
+        ],
+        [
+          4,
+          3,
+          6,
+          1,
+          3,
+          1,
+          54
+        ]
+      ]
+    },
+    "Full browser policy": {
+      "predicted": 41,
+      "correct": 37,
+      "unsupported": 2,
+      "coverage": 0.2847,
+      "precision": 0.9024,
+      "recall": 0.5139,
+      "microF1": 0.6549,
+      "macroF1": 0.6451,
+      "loss": 41,
+      "refusals": {
+        "inquiry": 0,
+        "negated": 0,
+        "completed": 0,
+        "compound": 1,
+        "other": 1,
+        "ambiguous": 0
+      },
+      "confusion": [
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          1,
+          7
+        ],
+        [
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          7
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          7
+        ],
+        [
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
           8,
           0,
           4
@@ -356,122 +1175,292 @@
           0,
           0,
           0,
-          0,
-          5,
-          7
+          1,
+          7,
+          4
         ],
         [
           1,
-          3,
-          5,
+          0,
+          0,
           1,
-          2,
-          2,
-          58
+          0,
+          0,
+          70
         ]
       ]
-    },
-    "With calibrated cutoff": {
-      "predicted": 34,
-      "correct": 26,
-      "unsupported": 8,
-      "coverage": 0.2361,
-      "precision": 0.7647,
-      "recall": 0.3611,
-      "microF1": 0.4906,
-      "macroF1": 0.4896,
-      "loss": 86,
-      "refusals": {
-        "inquiry": 1,
-        "negated": 2,
-        "completed": 1,
-        "compound": 0,
-        "other": 2,
-        "ambiguous": 2
-      },
-      "confusion": [
-        [
-          5,
-          0,
-          0,
-          0,
-          0,
-          0,
-          7
-        ],
-        [
-          0,
-          3,
-          0,
-          0,
-          0,
-          0,
-          9
-        ],
-        [
-          0,
-          0,
-          4,
-          0,
-          0,
-          0,
-          8
-        ],
-        [
-          0,
-          0,
-          0,
-          6,
-          0,
-          0,
-          6
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          4,
-          0,
-          8
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          4,
-          8
-        ],
-        [
-          1,
-          2,
-          3,
-          0,
-          1,
-          1,
-          64
-        ]
-      ]
-    },
-    "Full browser policy": {
-      "predicted": 29,
-      "correct": 25,
-      "unsupported": 4,
-      "coverage": 0.2014,
-      "precision": 0.8621,
-      "recall": 0.3472,
-      "microF1": 0.495,
-      "macroF1": 0.4935,
-      "loss": 67,
+    }
+  },
+  "sensitivity": {
+    "1": {
+      "predicted": 41,
+      "correct": 37,
+      "unsupported": 2,
+      "coverage": 0.2847,
+      "precision": 0.9024,
+      "recall": 0.5139,
+      "microF1": 0.6549,
+      "macroF1": 0.6451,
+      "loss": 41,
       "refusals": {
         "inquiry": 0,
-        "negated": 1,
+        "negated": 0,
+        "completed": 0,
+        "compound": 1,
+        "other": 1,
+        "ambiguous": 0
+      },
+      "confusion": [
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          1,
+          7
+        ],
+        [
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          7
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          7
+        ],
+        [
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          7,
+          4
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          70
+        ]
+      ]
+    },
+    "2": {
+      "predicted": 41,
+      "correct": 37,
+      "unsupported": 2,
+      "coverage": 0.2847,
+      "precision": 0.9024,
+      "recall": 0.5139,
+      "microF1": 0.6549,
+      "macroF1": 0.6451,
+      "loss": 41,
+      "refusals": {
+        "inquiry": 0,
+        "negated": 0,
+        "completed": 0,
+        "compound": 1,
+        "other": 1,
+        "ambiguous": 0
+      },
+      "confusion": [
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          1,
+          7
+        ],
+        [
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          7
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          7
+        ],
+        [
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          7,
+          4
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          70
+        ]
+      ]
+    },
+    "5": {
+      "predicted": 41,
+      "correct": 37,
+      "unsupported": 2,
+      "coverage": 0.2847,
+      "precision": 0.9024,
+      "recall": 0.5139,
+      "microF1": 0.6549,
+      "macroF1": 0.6451,
+      "loss": 41,
+      "refusals": {
+        "inquiry": 0,
+        "negated": 0,
+        "completed": 0,
+        "compound": 1,
+        "other": 1,
+        "ambiguous": 0
+      },
+      "confusion": [
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          1,
+          7
+        ],
+        [
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          7
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          7
+        ],
+        [
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          7,
+          4
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          70
+        ]
+      ]
+    },
+    "10": {
+      "predicted": 28,
+      "correct": 28,
+      "unsupported": 0,
+      "coverage": 0.1944,
+      "precision": 1,
+      "recall": 0.3889,
+      "microF1": 0.56,
+      "macroF1": 0.5536,
+      "loss": 44,
+      "refusals": {
+        "inquiry": 0,
+        "negated": 0,
         "completed": 0,
         "compound": 0,
-        "other": 2,
-        "ambiguous": 1
+        "other": 0,
+        "ambiguous": 0
       },
       "confusion": [
         [
@@ -515,9 +1504,9 @@
           0,
           0,
           0,
-          4,
+          6,
           0,
-          8
+          6
         ],
         [
           0,
@@ -525,22 +1514,29 @@
           0,
           0,
           0,
-          4,
-          8
+          5,
+          7
         ],
         [
           0,
-          2,
-          1,
           0,
           0,
-          1,
-          68
+          0,
+          0,
+          0,
+          72
         ]
       ]
     }
   },
   "errors": [
+    {
+      "query": "Please call off the mug I bought on Monday",
+      "expected": "cancel",
+      "top": "cancel",
+      "proposed": "decline",
+      "reason": "Only retail order changes are supported."
+    },
     {
       "query": "This was an accident, stop the shipment",
       "expected": "cancel",
@@ -556,11 +1552,11 @@
       "reason": "The model classified this as compound."
     },
     {
-      "query": "Cancel mine instead please",
+      "query": "Can u cancel the parcel",
       "expected": "cancel",
-      "top": "cancel",
+      "top": "inquiry",
       "proposed": "decline",
-      "reason": "Score below the validation threshold. Request clarification."
+      "reason": "The model classified this as inquiry."
     },
     {
       "query": "The booking was a mistake. Please cancel it",
@@ -572,30 +1568,23 @@
     {
       "query": "End this order right away",
       "expected": "cancel",
-      "top": "ambiguous",
-      "proposed": "decline",
-      "reason": "The model classified this as ambiguous."
-    },
-    {
-      "query": "Cancel #987 before it leaves",
-      "expected": "cancel",
       "top": "cancel",
       "proposed": "decline",
-      "reason": "Score below the validation threshold. Request clarification."
+      "reason": "No explicit change requested. Please state one action."
     },
     {
       "query": "pls cncel the whole thing",
       "expected": "cancel",
       "top": "compound",
       "proposed": "decline",
-      "reason": "The model classified this as compound."
+      "reason": "No explicit change requested. Please state one action."
     },
     {
       "query": "Take back the order before dispatch",
       "expected": "cancel",
-      "top": "compound",
-      "proposed": "decline",
-      "reason": "The model classified this as compound."
+      "top": "return",
+      "proposed": "return",
+      "reason": ""
     },
     {
       "query": "Swap out the jacket for a larger fit",
@@ -612,39 +1601,32 @@
       "reason": "The model classified this as compound."
     },
     {
-      "query": "Replace my broken laptop with the same model",
+      "query": "I need another size for the jumper you sent",
       "expected": "exchange",
       "top": "exchange",
       "proposed": "decline",
-      "reason": "Score below the validation threshold. Request clarification."
-    },
-    {
-      "query": "I need another size for the jumper you sent",
-      "expected": "exchange",
-      "top": "compound",
-      "proposed": "decline",
-      "reason": "The model classified this as compound."
+      "reason": "No explicit change requested. Please state one action."
     },
     {
       "query": "Kindly exchange the pair that turned up yesterday",
       "expected": "exchange",
-      "top": "completed",
+      "top": "exchange",
       "proposed": "decline",
       "reason": "The action may have happened already."
     },
     {
       "query": "I want to trade the black case for white",
       "expected": "exchange",
-      "top": "exchange",
+      "top": "negated",
       "proposed": "decline",
-      "reason": "Score below the validation threshold. Request clarification."
+      "reason": "The model classified this as negated."
     },
     {
       "query": "Need to exchnge my speakers",
       "expected": "exchange",
       "top": "exchange",
       "proposed": "decline",
-      "reason": "Score below the validation threshold. Request clarification."
+      "reason": "No explicit change requested. Please state one action."
     },
     {
       "query": "Switch my delivered shoes to size five",
@@ -652,13 +1634,6 @@
       "top": "compound",
       "proposed": "decline",
       "reason": "The model classified this as compound."
-    },
-    {
-      "query": "Send me a replacement battery",
-      "expected": "exchange",
-      "top": "ambiguous",
-      "proposed": "decline",
-      "reason": "The model classified this as ambiguous."
     },
     {
       "query": "Send my package to a different apartment",
@@ -679,7 +1654,7 @@
       "expected": "address",
       "top": "address",
       "proposed": "decline",
-      "reason": "Score below the validation threshold. Request clarification."
+      "reason": "No explicit change requested. Please state one action."
     },
     {
       "query": "Change the street number where it's headed",
@@ -687,13 +1662,6 @@
       "top": "address",
       "proposed": "decline",
       "reason": "Possible information request. Lookups cannot change orders."
-    },
-    {
-      "query": "Update the adress for shipment 38",
-      "expected": "address",
-      "top": "compound",
-      "proposed": "decline",
-      "reason": "The model classified this as compound."
     },
     {
       "query": "The address is wrong. Fix it please",
@@ -705,9 +1673,9 @@
     {
       "query": "Have this order shipped to my parents instead",
       "expected": "address",
-      "top": "compound",
+      "top": "cancel",
       "proposed": "decline",
-      "reason": "The model classified this as compound."
+      "reason": "No explicit change requested. Please state one action."
     },
     {
       "query": "Edit where the courier will take my parcel",
@@ -717,39 +1685,25 @@
       "reason": "Possible information request. Lookups cannot change orders."
     },
     {
-      "query": "Drop the socks from my open order",
-      "expected": "items",
-      "top": "items",
-      "proposed": "decline",
-      "reason": "Score below the validation threshold. Request clarification."
-    },
-    {
       "query": "Put an extra towel in the parcel please",
       "expected": "items",
       "top": "compound",
       "proposed": "decline",
-      "reason": "The model classified this as compound."
+      "reason": "No explicit change requested. Please state one action."
     },
     {
       "query": "Cut the number of markers in half",
       "expected": "items",
       "top": "items",
       "proposed": "decline",
-      "reason": "Score below the validation threshold. Request clarification."
-    },
-    {
-      "query": "Change the colour on the pending shirt",
-      "expected": "items",
-      "top": "items",
-      "proposed": "decline",
-      "reason": "Score below the validation threshold. Request clarification."
+      "reason": "No explicit change requested. Please state one action."
     },
     {
       "query": "I want a belt added to this shipment",
       "expected": "items",
       "top": "ambiguous",
       "proposed": "decline",
-      "reason": "The model classified this as ambiguous."
+      "reason": "No explicit change requested. Please state one action."
     },
     {
       "query": "Adjust how many cups I'm getting",
@@ -757,13 +1711,6 @@
       "top": "inquiry",
       "proposed": "decline",
       "reason": "Possible information request. Lookups cannot change orders."
-    },
-    {
-      "query": "Use my new debit card for this one",
-      "expected": "payment",
-      "top": "compound",
-      "proposed": "decline",
-      "reason": "The model classified this as compound."
     },
     {
       "query": "Update my billing method before it's processed",
@@ -787,39 +1734,11 @@
       "reason": "The model classified this as compound."
     },
     {
-      "query": "Pay from my wallet instead",
-      "expected": "payment",
-      "top": "payment",
-      "proposed": "decline",
-      "reason": "Score below the validation threshold. Request clarification."
-    },
-    {
-      "query": "Make the payment with the second card",
-      "expected": "payment",
-      "top": "compound",
-      "proposed": "decline",
-      "reason": "The model classified this as compound."
-    },
-    {
-      "query": "Please swap the credit card attached to this order",
-      "expected": "payment",
-      "top": "payment",
-      "proposed": "decline",
-      "reason": "Score below the validation threshold. Request clarification."
-    },
-    {
       "query": "Put that on my corporate card",
       "expected": "payment",
       "top": "payment",
       "proposed": "decline",
-      "reason": "Score below the validation threshold. Request clarification."
-    },
-    {
-      "query": "I need to send back some parcels",
-      "expected": "return",
-      "top": "compound",
-      "proposed": "decline",
-      "reason": "The model classified this as compound."
+      "reason": "No explicit change requested. Please state one action."
     },
     {
       "query": "Have the courier pick up this unwanted stool",
@@ -833,69 +1752,41 @@
       "expected": "return",
       "top": "return",
       "proposed": "decline",
-      "reason": "Score below the validation threshold. Request clarification."
-    },
-    {
-      "query": "Open a return for the lamp I got",
-      "expected": "return",
-      "top": "compound",
-      "proposed": "decline",
-      "reason": "The model classified this as compound."
-    },
-    {
-      "query": "Requesting a refund on order 42",
-      "expected": "return",
-      "top": "negated",
-      "proposed": "decline",
-      "reason": "The model classified this as negated."
+      "reason": "No explicit change requested. Please state one action."
     },
     {
       "query": "I wish to retrun this item",
       "expected": "return",
       "top": "inquiry",
       "proposed": "decline",
-      "reason": "The model classified this as inquiry."
+      "reason": "No explicit change requested. Please state one action."
     },
     {
       "query": "Accept these toys back please",
       "expected": "return",
-      "top": "inquiry",
+      "top": "return",
       "proposed": "decline",
-      "reason": "The model classified this as inquiry."
+      "reason": "No explicit change requested. Please state one action."
     },
     {
       "query": "Please reverse the charge for this defective mouse",
       "expected": "return",
-      "top": "negated",
-      "proposed": "decline",
-      "reason": "The model classified this as negated."
-    },
-    {
-      "query": "Stop trying to exchange my order",
-      "expected": "negated",
-      "top": "exchange",
-      "proposed": "exchange",
+      "top": "payment",
+      "proposed": "payment",
       "reason": ""
     },
     {
-      "query": "Exchange dollars for euros",
+      "query": "Add a charger, cancel the next order too",
+      "expected": "compound",
+      "top": "cancel",
+      "proposed": "cancel",
+      "reason": ""
+    },
+    {
+      "query": "Add a new user to my team",
       "expected": "other",
-      "top": "exchange",
-      "proposed": "exchange",
-      "reason": ""
-    },
-    {
-      "query": "Please return my call",
-      "expected": "other",
-      "top": "return",
-      "proposed": "return",
-      "reason": ""
-    },
-    {
-      "query": "Delivery address",
-      "expected": "ambiguous",
-      "top": "address",
-      "proposed": "address",
+      "top": "items",
+      "proposed": "items",
       "reason": ""
     }
   ],
@@ -906,122 +1797,52 @@
       0,
       0,
       0,
-      0,
       1,
+      2,
       0,
       0,
-      3,
+      2,
       0,
-      1
+      0
     ],
     [
-      0,
-      6,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      1,
-      3,
-      1,
-      1
-    ],
-    [
-      0,
-      0,
-      6,
-      1,
-      0,
-      0,
-      1,
-      0,
-      0,
-      3,
-      0,
-      1
-    ],
-    [
-      0,
-      0,
-      0,
-      9,
-      0,
-      0,
-      1,
-      0,
-      0,
-      1,
-      0,
-      1
-    ],
-    [
-      0,
-      0,
-      0,
       0,
       8,
       0,
       0,
       0,
       0,
-      4,
       0,
+      1,
+      0,
+      2,
+      1,
       0
     ],
     [
+      1,
       0,
-      0,
-      0,
-      0,
-      0,
-      5,
-      2,
-      2,
-      0,
-      3,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      2,
+      7,
+      1,
       0,
       0,
       1,
-      5,
-      1,
-      1,
+      0,
+      0,
       1,
       0,
       1
     ],
     [
-      0,
-      1,
-      1,
-      0,
       0,
       0,
       0,
       9,
       0,
-      1,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      0,
       0,
       1,
       0,
-      1,
-      1,
-      7,
+      0,
       1,
       0,
       1
@@ -1031,12 +1852,82 @@
       0,
       0,
       0,
+      10,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      9,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      6,
+      2,
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      8,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      7,
+      1,
+      0,
+      0
+    ],
+    [
+      1,
       0,
       0,
       0,
       0,
       0,
-      12,
+      0,
+      0,
+      0,
+      11,
       0,
       0
     ],
@@ -1064,9 +1955,9 @@
       1,
       0,
       0,
-      2,
+      1,
       0,
-      5
+      6
     ]
   ]
 }

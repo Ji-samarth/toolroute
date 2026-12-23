@@ -1,94 +1,195 @@
 "use strict";
-const $ = id => document.getElementById(id);
-const tools = [
-  ["Cancel order","Reason","Duplicate","Changed plans"],
-  ["Exchange item","Replacement size","Medium","Large"],
-  ["Change address","Delivery destination","Office","Home"],
-  ["Modify items","Quantity","2","3"],
-  ["Change payment","Payment alias","Demo credit","Demo debit"],
-  ["Return item","Return reason","Wrong size","Damaged"],
-  ["No action"]
-];
-let model, selection = null;
-function invalidate(){
-  selection=null;
-  $("output").hidden=true;
-  $("message").textContent="";
+const $ = (id) => document.getElementById(id);
+const percent = (value) => (100 * value).toFixed(1) + "%";
+let route, stats, selection;
+
+function invalidate() {
+  selection = null;
+  $("output").hidden = true;
+  $("message").textContent = "";
+  $("result").hidden = true;
+  $("review").hidden = true;
+  $("preview").textContent = "";
 }
-function payload(){
-  if(selection===null) return null;
-  const [tool,key,...allowed]=tools[selection];
-  if(!allowed.includes($("arg").value)) return null;
-  return {order:"DEMO-1",tool,[key]:$("arg").value};
+
+function preview() {
+  if (!selection) return;
+  const request = Router.proposal(selection.action, $("arg").value);
+  $("preview").textContent = request ? JSON.stringify(request, null, 2) : "";
+  $("confirm").disabled = !request;
 }
-function preview(){
-  $("preview").textContent=JSON.stringify(payload(),null,2);
+
+function finish(confirmed) {
+  if (!selection) return;
+  const request = Router.proposal(selection.action, $("arg").value);
+  const accepted =
+    confirmed === true &&
+    request &&
+    selection.query === $("q").value &&
+    selection.cost === $("mode").value &&
+    JSON.stringify(request, null, 2) === $("preview").textContent;
+  $("result").textContent = JSON.stringify(
+    accepted ? { status: "Simulated", request } : { status: "Rejected" },
+    null,
+    2,
+  );
+  selection = null;
+  $("review").hidden = true;
+  $("state").textContent = accepted ? "Simulated" : "Rejected";
+  $("why").textContent =
+    "No real order changed. Route a request to start again.";
+  $("result").hidden = false;
 }
-function run(){
+
+function scoreBars(scores) {
+  // Only the static label table and model probabilities appear in this markup.
+  return scores
+    .map(
+      ({ i, p }) =>
+        '<div class="rank">' +
+        Router.labels[i] +
+        '<div class="track"><div style="width:' +
+        percent(p) +
+        '"></div></div><span>' +
+        percent(p) +
+        "</span></div>",
+    )
+    .join("");
+}
+
+function run() {
   invalidate();
-  const text=$("q").value.trim();
-  if(!/[a-z]/i.test(text)||text.length>240){
-    $("message").textContent="Enter a short English request with letters.";
+  if (!route) return;
+  const query = $("q").value,
+    cost = $("mode").value;
+  if (!/[a-z]/i.test(query) || query.length > 240) {
+    $("message").textContent = "Enter a short English request with letters.";
     return;
   }
-  $("output").hidden=false;
-  $("result").hidden=true;
-  const scores=rank(text, model);
-  $("scores").innerHTML=scores.map(({i,p})=>
-    '<div class="rank">'+tools[i][0]+'<div class="track"><div style="width:'+p*100+'%"></div></div><span>'+(p*100).toFixed(1)+'%</span></div>'
-  ).join("");
-  const {i,p}=scores[0];
-  let reason="";
-  if(/\b(not|never|don.t|avoid|stop|without)\b/i.test(text)) reason="Possible negation. Clarify the request.";
-  else if(/\b(and|or|then|also)\b/i.test(text)) reason="Possible compound request. Try one change at a time.";
-  else if(/\b(status|track\w*|where|when|policy|show|see|view|check|display|list|get info|how|eta)\b/i.test(text)) reason="Possible information request. Lookups are outside the action set.";
-  else if(i===6) reason="The classifier ranked no action first.";
-  else if(p<model.threshold) reason="Top score below the 60% validation cutoff. Clarify the intended change.";
-  $("decision").textContent=reason?"No tool selected":tools[i][0];
-  $("why").textContent=reason||"Score clears 60%. Choose a fictional argument and confirm the preview.";
-  $("review").hidden=Boolean(reason);
-  if(reason) return;
-  selection=i;
-  $("field").textContent=tools[i][1];
-  $("arg").replaceChildren(...tools[i].slice(2).map(x=>new Option(x,x)));
+  const start = performance.now();
+  const { scores, reason, action, threshold } = route(query, cost);
+  const duration = performance.now() - start;
+  $("timing").textContent =
+    "Model + policy · " +
+    (duration < 0.1 ? "<0.1" : duration.toFixed(1)) +
+    " ms";
+  $("output").hidden = false;
+  $("scores").innerHTML = scoreBars(scores.slice(0, 5));
+  $("allScores").innerHTML = scoreBars(scores);
+  $("state").textContent = reason ? "Declined" : "Needs confirmation";
+  $("state").className = reason ? "pause" : "";
+  $("decision").textContent = reason
+    ? "No tool selected"
+    : Router.labels[action];
+  $("why").textContent =
+    reason ||
+    "Cleared the " +
+      percent(threshold) +
+      " cutoff and policy checks. Choose a fictional argument before confirming.";
+  $("review").hidden = Boolean(reason);
+  $("clarify").hidden = !reason;
+  if (reason) return;
+  selection = { action, query, cost };
+  const [, field, ...values] = Router.actions[action];
+  $("field").textContent = field;
+  $("arg").replaceChildren(...values.map((v) => new Option(v, v)));
   preview();
 }
-function finish(confirm){
-  const request=payload();
-  const accepted=confirm && request && JSON.stringify(request,null,2)===$("preview").textContent;
-  $("result").textContent=JSON.stringify(accepted?{status:"Simulated",request}:{status:"Rejected"},null,2);
-  selection=null;
-  $("review").hidden=true;
-  $("why").textContent="No real order changed. Route another request to start again.";
-  $("result").hidden=false;
-}
-$("arg").onchange=preview;
-$("confirm").onclick=()=>finish(true);
-$("reject").onclick=()=>finish(false);
-$("q").oninput=invalidate;
-$("form").onsubmit=e=>{e.preventDefault();if(model)run()};
-async function load(){
-  const [weights,stats]=await Promise.all(["model","results"].map(async name=>{
-    const r=await fetch(name+".json");
-    if(!r.ok) throw Error();
-    return r.json();
-  }));
-  model=weights;
-  for(const [name,row] of Object.entries(stats)){
-    const tr=$("stats").insertRow();
-    for(const value of [name,...["micro_f1","macro_f1","precision","recall","coverage"].map(k=>row[k].toFixed(3)),row.unsupported+"/12",row.median_ms]){
-      tr.insertCell().textContent=value;
-    }
+
+function showStats() {
+  if (!stats) return;
+  const cost = $("mode").value;
+  const active = stats.sensitivity[cost];
+  const cards = [
+    ["Correct proposals", active.correct + " / " + active.predicted],
+    ["Missed actions", 72 - active.correct + " / 72"],
+    ["Coverage", percent(active.coverage)],
+    ["False routes¹", active.unsupported + " / 72"],
+  ];
+  $("cards").innerHTML = cards
+    .map(([label, value]) => "<div><b>" + value + "</b>" + label + "</div>")
+    .join("");
+  $("stats").replaceChildren();
+  const methods = {
+    ...stats.models,
+    "Cautious policy": stats.sensitivity["10"],
+  };
+  for (const [name, row] of Object.entries(methods)) {
+    const tr = $("stats").insertRow();
+    tr.classList.toggle(
+      "active",
+      name === (cost === "2" ? "Full browser policy" : "Cautious policy"),
+    );
+    const cells = [
+      name === "Full browser policy" ? "Balanced policy" : name,
+      ...["precision", "recall", "microF1", "macroF1"].map((k) =>
+        row[k].toFixed(3),
+      ),
+      percent(row.coverage),
+      row.unsupported + "/72",
+    ];
+    for (const value of cells) tr.insertCell().textContent = value;
   }
-  $("route").disabled=false;
-  $("route").textContent="Route request →";
-  for(const example of ["Change my shipping address","Order status","Cancel my order","Exchange my order","Book a flight"]){
-    const button=document.createElement("button");
-    button.type="button";
-    button.textContent=example;
-    button.onclick=()=>{$("q").value=example;run()};
+}
+
+$("arg").onchange = preview;
+$("confirm").onclick = () => finish(true);
+$("reject").onclick = () => finish(false);
+$("q").oninput = invalidate;
+$("mode").onchange = () => {
+  showStats();
+  run();
+};
+$("form").onsubmit = (event) => {
+  event.preventDefault();
+  run();
+};
+
+async function load() {
+  const [model, report] = await Promise.all(
+    ["intent", "evaluation"].map(async (name) => {
+      const response = await fetch(name + ".json");
+      if (!response.ok) throw Error("Missing static file");
+      return response.json();
+    }),
+  );
+  route = Router.build(model);
+  window.previewRoute = route;
+  stats = report;
+  showStats();
+  for (const row of stats.errors.filter((row) => row.proposed !== "decline")) {
+    const li = document.createElement("li");
+    li.textContent =
+      "“" +
+      row.query +
+      "” → " +
+      row.proposed +
+      " (expected " +
+      row.expected +
+      ")";
+    $("mistakes").append(li);
+  }
+  for (const example of [
+    "Change my shipping address",
+    "Order status",
+    "Cancel my order",
+    "I already returned this",
+    "Cancel and reorder",
+  ]) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = example;
+    button.onclick = () => {
+      $("q").value = example;
+      run();
+    };
     $("samples").append(button);
   }
+  $("route").disabled = false;
+  $("route").textContent = "Route request →";
   run();
 }
-load().catch(()=>{$("message").textContent="Could not load the model or benchmarks. Reload to retry."});
+load().catch(() => {
+  $("message").textContent =
+    "Could not load the model or benchmarks. Reload to retry.";
+});

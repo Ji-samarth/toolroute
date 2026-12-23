@@ -16,3 +16,14 @@ jobs:
       - run: OPENBLAS_NUM_THREADS=1 python route.py
       - run: python compare.py
       - run: node --check docs/app.js && node test_rank.cjs
+      - run: node test_policy.cjs
+      - run: OPENBLAS_NUM_THREADS=1 python selective.py --evaluate
+      - run: node test_policy.cjs
+      - name: Browser regression suite on the checked-in deployment
+        run: |
+          git restore --source=HEAD docs/intent.json docs/evaluation.json
+          npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.55.0
+          python -m http.server 8000 --directory docs --bind 127.0.0.1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          node test_browser.cjs
