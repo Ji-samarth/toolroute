@@ -45,7 +45,38 @@ def training():
             rows[f"I already {verb} {obj}"] = 8
             rows[f"{obj} has been {verb}"] = 8
             rows[f"was {obj} {verb}"] = 6
-    return list(rows.items())
+    # Mix context and action templates so each verb occurs with multiple purposes.
+    topics = [
+        ("cancel", "my latest order"), ("void", "the purchase"),
+        ("stop", "my order"), ("exchange", "these items"),
+        ("swap", "my parcel"), ("replace", "my shirt"),
+        ("update", "the shipping address"), ("change", "the destination"),
+        ("redirect", "my delivery"), ("add", "one more item"),
+        ("remove", "the book"), ("adjust", "the quantity"),
+        ("change", "the payment method"), ("switch", "my card"),
+        ("update", "the payment"), ("return", "my item"),
+        ("refund", "the order"), ("send", "the goods back"),
+    ]
+    prefixes = ["I need to", "could you", "I would like to", "can you", "please", "kindly"]
+    for j, (verb, obj) in enumerate(topics):
+        action = f"{verb} {obj}"
+        for prefix in prefixes:
+            for suffix in ["as soon as possible", "right now", "instead", "for me"]:
+                rows[f"{prefix} {action} {suffix}"] = j // 3
+        for cue in ["could I", "may I", "am I allowed to", "tell me whether I can"]:
+            rows[f"{cue} {action}"] = 6
+        for cue in ["you shouldn't", "don't want you to", "I decided not to", "I won't"]:
+            rows[f"{cue} {action}"] = 7
+        for cue in ["unsure whether to", "thinking about whether to", "I might", "maybe"]:
+            rows[f"{cue} {action}"] = 11
+    # Collapse differing case/punctuation. Abort on ambiguous labels.
+    cleaned = {}
+    for text, label in rows.items():
+        key = normalize(text)
+        if key in cleaned and cleaned[key][1] != label:
+            raise ValueError("Conflicting labels: " + text)
+        cleaned[key] = (text, label)
+    return list(cleaned.values())
 
 
 def normalize(text):
@@ -76,17 +107,17 @@ def fit(rows, analyzer):
     return scores, export
 
 
-def operating_point(raw, policy, temperature):
+def operating_point(raw, policy, temperature, guards, cost):
     probs = softmax(raw / temperature, axis=1)
     actual = np.array([y for _, y in policy])
     top = probs.argmax(1)
     curve = []
     for threshold in np.arange(25, 96, 5) / 100:
-        propose = (top < 6) & (probs.max(1) >= threshold)
+        propose = (top < 6) & (probs.max(1) >= threshold) & ~guards
         errors = int((propose & (top != actual)).sum())
         misses = int((~propose & (actual < 6)).sum())
         curve.append(dict(threshold=threshold, errors=errors, missed=misses,
-                          loss=5 * errors + misses))
+                          loss=cost * errors + misses))
     return min(curve, key=lambda r: (r["loss"], r["errors"], r["threshold"])), curve
 
 
@@ -95,34 +126,59 @@ def train():
     cal = list(examples("calibration"))
     policy = list(examples("policy"))
     distinct(train_rows, cal, policy)
-    char, export = fit(train_rows, "char")
-    raw = char(cal)
-    y = [i for _, i in cal]
-    objective = lambda t: log_loss(y, softmax(raw / t, axis=1))
-    temp = minimize_scalar(objective, bounds=(0.25, 4), method="bounded").x
-    best, curve = operating_point(char(policy), policy, temp)
-    model = dict(**export, labels=LABELS, temperature=temp, threshold=best["threshold"])
-    summary = dict(train=len(train_rows), calibration=len(cal), policy=len(policy), curve=curve,
-                   temperature=temp, threshold=best["threshold"],
-                   calibrationLogLoss=[objective(1), objective(temp)])
-    print(summary["train"], temp, best, summary["calibrationLogLoss"])
-    return model, summary, char
+    char, char_export = fit(train_rows, "char")
+    word, word_export = fit(train_rows, "word")
+    gates = subprocess.run(["node", "guards.cjs"], cwd=ROOT, check=True,
+                           input=json.dumps([q for q, _ in policy]),
+                           capture_output=True, text=True)
+    guards = np.array(json.loads(gates.stdout))
+    fits = []
+    for w in [0, .25, .5, .75, 1]:
+        raw = w * word(cal) + (1-w) * char(cal)
+        truth = [i for _, i in cal]
+
+        def nll(t):
+            return log_loss(truth, softmax(raw / t, axis=1))
+
+        temp = minimize_scalar(nll, bounds=(0.25, 4), method="bounded").x
+        logits = w * word(policy) + (1-w) * char(policy)
+        choices = {}
+        for cost in (1, 2, 5, 10):
+            choices[cost], _ = operating_point(logits, policy, temp, guards, cost)
+        best, curve = operating_point(logits, policy, temp, guards, 2)
+        fits.append(dict(wordWeight=w, temperature=temp, best=best, curve=curve, choices=choices,
+                         calibrationLogLoss=[nll(1), nll(temp)]))
+    winner = min(fits, key=lambda f: (f["best"]["loss"], f["best"]["errors"],
+                                      f["calibrationLogLoss"][1]))
+    w = winner["wordWeight"]
+    model = dict(labels=LABELS, temperature=winner["temperature"], wordWeight=w,
+                 threshold=winner["best"]["threshold"], choices=winner["choices"])
+    if w > 0:
+        model["word"] = word_export
+    if w < 1:
+        model["char"] = char_export
+    summary = dict(train=len(train_rows), calibration=len(cal), policy=len(policy),
+                   fits=fits, wordWeight=w, temperature=model["temperature"],
+                   threshold=model["threshold"])
+    print(summary["train"], w, winner["temperature"], winner["best"])
+    return model, summary, char, word
 
 
-def evaluate(model, summary, char):
+def evaluate(model, summary, char, word):
     rows = []
     for line in (FIXTURES / "holdout.tsv").read_text().splitlines():
         label, q = line.split("\t")
         rows.append((q, LABELS.index(label)))
     distinct(training(), list(examples("calibration")), list(examples("policy")), rows)
-    word, _ = fit(training(), "word")
     labels = [i for _, i in rows]
-    logits = char(rows)
+    w = model["wordWeight"]
+    logits = w * word(rows) + (1-w) * char(rows)
     probs = softmax(logits / model["temperature"], axis=1)
     summary["testLogLoss"] = [log_loss(labels, softmax(logits, axis=1)), log_loss(labels, probs)]
     summary["classOrder"] = LABELS
     # Use the deployed JavaScript for final inference and all policy counts.
-    payload = dict(word=word(rows).argmax(axis=1).tolist(), summary=summary,
+    payload = dict(char=char(rows).argmax(axis=1).tolist(), word=word(rows).argmax(axis=1).tolist(),
+                   summary=summary,
                    reference=probs.tolist())
     subprocess.run(["node", "measure.cjs"], cwd=ROOT, check=True, input=json.dumps(payload), text=True)
 
@@ -131,7 +187,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--evaluate", action="store_true")
     args = parser.parse_args()
-    router, stats, scorer = train()
+    router, stats, *scorers = train()
     (OUT / "intent.json").write_text(json.dumps(router, separators=(",", ":")))
     if args.evaluate:
-        evaluate(router, stats, scorer)
+        evaluate(router, stats, *scorers)

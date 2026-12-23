@@ -6,7 +6,7 @@ const model = require("./docs/intent.json");
 const oldRank = require("./docs/rank");
 const oldModel = require("./docs/model.json");
 const route = build(model);
-const {word, reference, summary} = JSON.parse(fs.readFileSync(0,"utf8"));
+const {word, char, reference, summary} = JSON.parse(fs.readFileSync(0,"utf8"));
 const rows = fs.readFileSync("fixtures/holdout.tsv","utf8").trim().split("\n").map(line=>{
   const [name,query] = line.split("\t");
   const y = model.labels.indexOf(name);
@@ -43,7 +43,7 @@ function metrics(predictions) {
   const r = n=>+n.toFixed(4);
   return {predicted,correct,unsupported,coverage:r(predicted/rows.length),
     precision:r(correct/Math.max(1,predicted)),recall:r(correct/total),
-    microF1:r(2*correct/(predicted+total)),macroF1:r(macro),loss:5*errors+miss,
+    microF1:r(2*correct/(predicted+total)),macroF1:r(macro),loss:2*errors+miss,
     refusals,confusion};
 }
 const outcomes=rows.map(({query},j)=>{
@@ -54,10 +54,15 @@ const outcomes=rows.map(({query},j)=>{
 summary.models = {
   "Earlier character model":metrics(rows.map(({query})=>oldRank(query,oldModel)[0].i)),
   "Word features":metrics(word),
-  "Character features":metrics(outcomes.map(r=>r.top)),
+  "Character features":metrics(char),
+  "Blended model":metrics(outcomes.map(r=>r.top)),
   "With calibrated cutoff":metrics(outcomes.map(r=>r.selective)),
   "Full browser policy":metrics(outcomes.map(r=>r.action))
 };
+summary.sensitivity = {};
+for (const cost of Object.keys(model.choices)) {
+  summary.sensitivity[cost]=metrics(rows.map(({query})=>route(query,cost).action));
+}
 summary.errors = rows.flatMap(({name,query,y},j)=>{
   const {top,action,reason} = outcomes[j];
   if(action===(y>=6?-1:y)) return [];
