@@ -1,0 +1,12 @@
+cancel|please stop my shipment|I placed this twice so please cancel|abort this purchase|void the whole order|cancel my latest parcel|call this purchase off
+exchange|swap these for small|I need to exchange my product|exchange that box|swap the broken item|replace this product with another|please send a replacement
+address|reroute my order to the office|make the shipping address my home|edit delivery location|please change where it goes|send it to a new location|change the postal code
+items|add a bottle to my basket|change quantity of shirts|change color before shipping|remove a chair|change how many I'm buying|take this off my order
+payment|charge my business card|switch the payment type|change to another card|please bill a different source|switch to gift card|change my payment option
+return|return these shorts|send back the coat|I need my payment refunded|return the camera|please process a refund|get my money back for this
+inquiry|can I swap an order|what card did I pay with|tell me the fees for returning|what is the expected arrival|please tell me if I can cancel|show my order details
+negated|do not return the camera|I'd rather not change my payment|don't ship to a new address|I no longer need the exchange|stop editing the payment method|no cancellation necessary
+completed|I have changed my order|the replacement arrived|my parcel was collected for return|I cancelled last night|I got the refund today|I already removed that one
+compound|please change my card and address|return the jeans or exchange for another size|void my order then buy again|refund this and send a new one|add a shirt and swap the bag|change quantity plus switch destination
+other|I need a support agent|help with my login|reserve a room|cancel my hotel|change my contact email|give me store hours
+ambiguous|this jacket is too big|my location is wrong|may need to cancel|can you help with something|I have a problem with the delivery|my refund

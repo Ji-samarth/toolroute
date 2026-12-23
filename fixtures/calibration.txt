@@ -1,0 +1,12 @@
+cancel|void my parcel|cancel this request now|abort this order please|stop my delivery please|cancel the purchase by tonight|I would like the order cancelled
+exchange|I need to swap this shirt|exchange my delivered pants|replace the mug|send another size|trade my parcel for red|exchange a pair of gloves
+address|Please change the address|redirect the box to my apartment|deliver to a different address|update zip code|correct my street name|send my order to the office now
+items|take the bag out|remove the socks please|change the quantity on my last order|add scissors to the list|add another bottle|I need more items in my cart
+payment|use this payment option instead|charge the new card|switch the mode of payment|use my wallet for this|put it on debit|I want another card charged
+return|refund me for the books|I want to return these clothes|please collect this for return|get me a refund now|give my money back|send the item back for me
+inquiry|how do I refund this|can I see what I bought|tell me where you ship|is the replacement coming soon|when does the refund start|what is the status of my return
+negated|stop changing my address|don't remove my socks|not interested in cancelling|just leave it alone|no need for replacement|I don't want to return anything
+completed|the return was processed|I sent it back already|I exchanged it yesterday|they fixed my address|the order was voided|I switched to debit
+compound|I want to cancel or return this|change card then add a cable|refund the bag and swap the dress|modify two items and my card|buy and exchange a toy|cancel plus order more
+other|book a movie ticket|get me a pizza|transfer my balance|change my account details|deliver some food|please unsubscribe
+ambiguous|it's not my size|damaged parcel|help with my delivery|maybe I'll send it back|wondering about refunds|wrong order
