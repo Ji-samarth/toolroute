@@ -1,0 +1,144 @@
+cancel	Please call off the mug I bought on Monday
+cancel	Cancel just this pending transaction
+cancel	Could you void this purchase before noon?
+cancel	This was an accident, stop the shipment
+cancel	I ordered twice by mistake, cancel one
+cancel	Cancel mine instead please
+cancel	Can u cancel the parcel
+cancel	The booking was a mistake. Please cancel it
+cancel	End this order right away
+cancel	Cancel #987 before it leaves
+cancel	pls cncel the whole thing
+cancel	Take back the order before dispatch
+exchange	Swap out the jacket for a larger fit
+exchange	Requesting an exchange of the green pencil
+exchange	Replace my broken laptop with the same model
+exchange	I need another size for the jumper you sent
+exchange	Exchange these trousers for small
+exchange	I've received the wrong size, please swap
+exchange	Kindly exchange the pair that turned up yesterday
+exchange	I want to trade the black case for white
+exchange	Need to exchnge my speakers
+exchange	Can you replace the damaged pen?
+exchange	Switch my delivered shoes to size five
+exchange	Send me a replacement battery
+address	Please deliver the chair to my studio instead
+address	Correct the zip code on the parcel
+address	Send my package to a different apartment
+address	I moved last week, please change the dropoff
+address	Route it to my workplace now
+address	Change the street number where it's headed
+address	Update the adress for shipment 38
+address	The address is wrong. Fix it please
+address	Please redirect delivery to the reception desk
+address	Have this order shipped to my parents instead
+address	Edit where the courier will take my parcel
+address	Can you move the delivery to my home?
+items	Drop the socks from my open order
+items	Put an extra towel in the parcel please
+items	Increase the count of the cables from 2 to 3
+items	Change the basket to a pair of chairs
+items	Can you take the plates out before dispatch?
+items	Cut the number of markers in half
+items	Change the colour on the pending shirt
+items	Make the quantity three instead
+items	I want a belt added to this shipment
+items	Remove one keyboard from basket
+items	Adjust how many cups I'm getting
+items	Add two more books please
+payment	Use my new debit card for this one
+payment	Update my billing method before it's processed
+payment	Charge the balance to a gift card
+payment	Switch to a different way to pay please
+payment	Can you move this payment to my other card?
+payment	Use store credit instead of cash
+payment	Edit my paymnt option on the last purchase
+payment	I need a different source for this charge
+payment	Pay from my wallet instead
+payment	Make the payment with the second card
+payment	Please swap the credit card attached to this order
+payment	Put that on my corporate card
+return	I need to send back some parcels
+return	I dislike the fit. Start a return
+return	Can you arrange a refund for this delivery?
+return	Have the courier pick up this unwanted stool
+return	Please return the hoodie from Friday
+return	I'd like my money back on these earbuds
+return	Open a return for the lamp I got
+return	Return the wrong colour shirt for a refund
+return	Requesting a refund on order 42
+return	I wish to retrun this item
+return	Accept these toys back please
+return	Please reverse the charge for this defective mouse
+inquiry	Was my duplicate purchase cancelled successfully?
+inquiry	Is returning it still an option?
+inquiry	How long until I get my refund
+inquiry	Can I find out what card you charged?
+inquiry	Would changing the delivery address cost extra?
+inquiry	What quantities did I choose
+inquiry	Do exchanges have to be unopened?
+inquiry	Can I cancel without paying a penalty?
+inquiry	Are you able to tell me the shipping location?
+inquiry	Please confirm whether this was already exchanged
+inquiry	Which order was voided
+inquiry	I want to know your rules on replacement
+negated	Leave this shipment alone please
+negated	I'm not asking for a refund
+negated	Under no circumstances should you change the address
+negated	Stop trying to exchange my order
+negated	Don't add anything to my basket
+negated	No need to cancel any more
+negated	I decided against sending the watch back
+negated	Keep using the card I picked
+negated	Please don't take the hose out of the parcel
+negated	I never asked you to switch my payment method
+negated	Keep my delivery destination as it is
+negated	I changed my mind about cancelling
+completed	The refund came in yesterday
+completed	My address was corrected by support
+completed	I have already switched payment cards
+completed	The basket was updated earlier
+completed	They replaced my headphones last Friday
+completed	I've sent the dress back this morning
+completed	I got the cancellation email
+completed	The charge has been reversed now
+completed	The courier rerouted it for me
+completed	I removed that item a few minutes ago
+completed	I just voided this purchase
+completed	The swap went through fine
+compound	Please exchange the cap and return the bag
+compound	Void my mug then change the quantity on my pen
+compound	I need another card and a new destination
+compound	Add a charger, cancel the next order too
+compound	Send these back or exchange them
+compound	Change the payment after removing the fan
+compound	Can you cancel both and reorder one?
+compound	Return this plus send the other parcel to work
+compound	First update my delivery location then charge another card
+compound	Swap out the sweater and add socks
+compound	Change quantity or just refund everything
+compound	My card needs updating and so does my address
+other	I lost the password for my account
+other	Get me a discount code
+other	Please cancel our dinner reservation
+other	Move my flight to Tuesday
+other	Add a new user to my team
+other	I want to change my email address
+other	I need some help with this
+other	Is anyone online
+other	Exchange dollars for euros
+other	Withdraw cash from the ATM
+other	Please return my call
+other	My parcel went missing
+ambiguous	Maybe I should change this
+ambiguous	This colour is wrong
+ambiguous	I have a different card
+ambiguous	Refund or wait?
+ambiguous	Delivery address
+ambiguous	Something is wrong with the amount
+ambiguous	I might want another one
+ambiguous	I wonder if exchanging would work
+ambiguous	There are too many in my box
+ambiguous	Cancel what?
+ambiguous	I'm thinking of sending this back
+ambiguous	It's going to the wrong place
